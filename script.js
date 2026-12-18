@@ -181,11 +181,11 @@ const NO_DATA = "#b9ad9c";
 
 // restrained, traditional colours by era
 const ERA_STYLE = [
-  ["Pre-Mughal (before 1608)", "#2f6f73"],          // Sultanate: deep teal
-  ["Mughal (1608–1764)", "#b0472f"],                  // Mughal: red sandstone
-  ["British colonial (1765–1947)", "#3b5b8c"],     // colonial: blue
-  ["Pakistan period (1947–1971)", "#c8932b"],          // ochre
-  ["Post-independence (1971–)", "#5f7d3a"],           // olive
+  ["Pre-Mughal (before 1608)", "#3f6f5e"],          // Sultanate: deep teal
+  ["Mughal (1608–1764)", "#9a3324"],                  // Mughal: red sandstone
+  ["British colonial (1765–1947)", "#2c4a6b"],     // colonial: blue
+  ["Pakistan period (1947–1971)", "#a8741f"],          // ochre
+  ["Post-independence (1971–)", "#5b6a2a"],           // olive
   ["Unknown", "#8a8178"]
 ];
 const ERA_COLORS = Object.fromEntries(ERA_STYLE);
@@ -427,8 +427,7 @@ function settingHtml(site) {
       ${row("Petrol/CNG stations, gas and power sub-stations, oil depots", has("hazard_points") ? `${toBn(st.hazard_points)}` : null)}`, st.fire_hazard)}
     ${sub("4. Water sources", `
       ${row("Nearest pond, lake, canal or river", has("water_m") ? metres(st.water_m) : null)}
-      ${row("Buildings with no water body within 200 m", has("water_poor") ? pct(st.water_poor) : null)}`, st.fire_water)}
-    <p class="an-note">Sub-indices and the overall index run 0–100, relative across the 80 sites; higher means more risk. The 20 ft engine road, 100 m hose reach and 200 m water distance are assumptions of this analysis.</p>` : "";
+      ${row("Buildings with no water body within 200 m", has("water_poor") ? pct(st.water_poor) : null)}`, st.fire_water)}` : "";
 
   const roads = `
     ${fire}
@@ -441,7 +440,7 @@ function settingHtml(site) {
   if (st.coverage_class === "none") {
     buildings = `
       <h4>Buildings and development pressure</h4>
-      <p class="an-note">Building survey data is incomplete even within 2 km (survey coverage in 1 km: ${pct(st.coverage)}), so building figures are not shown.</p>`;
+      ${row("Building figures", `not shown: survey incomplete (coverage in 1 km: ${pct(st.coverage)})`)}`;
   } else {
     buildings = `
       <h4>Buildings and development pressure <small>(${radiusBn(st.building_radius_m)} circle${st.coverage_class === "partial" ? `, partial survey, coverage ${pct(st.coverage)}` : ""})</small></h4>
@@ -460,7 +459,6 @@ function settingHtml(site) {
       <h3>Surroundings analysis</h3>
       ${roads}
       ${buildings}
-      <p class="an-source">Source: DAP physical feature survey (private data): buildings, roads, bridges, footpaths, water bodies, fire stations and other facilities, in a 1 km circle around each site. Only summaries are shown; no single building's data is published. Indices are 0–100, relative across the sites.</p>
     </section>`;
 }
 
@@ -939,7 +937,7 @@ window.addEventListener("hashchange", () => {
   if (i !== null && i !== currentIndex) openSite(i);
 });
 // #story, #timeline etc. are opened by stories-ui.js; the first site is still ready on the map
-if (/^#(story|timeline|legends|sources|three)/.test(location.hash)) {
+if (/^#(story|timeline|legends|growth|sources|three)/.test(location.hash)) {
   const keep = location.hash;
   openSite(0);
   history.replaceState(null, "", keep);

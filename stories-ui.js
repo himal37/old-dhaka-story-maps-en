@@ -8,7 +8,7 @@ const KIND_LABEL = { fact: "History", timeline: "History", legend: "Legend", arc
 const PAGES = {
   story: "Story of Dhaka",
   timeline: "Timeline",
-  legends: "Legends",
+  legends: "People",
   sources: "Sources",
 };
 const siteById = new Map(sites.map((s, i) => [s.id, i]));
@@ -57,7 +57,6 @@ function bookHtml(site) {
       <h3>From the books <span class="bf-count">${bnNum(items.length)} facts</span></h3>
       <ul class="bf-list${more ? " collapsed" : ""}">${items.map((it) => factHtml(it, false)).join("")}</ul>
       ${more ? `<button class="bf-more" type="button" data-more="Show ${bnNum(items.length - BOOK_PREVIEW)} more facts">Show ${bnNum(items.length - BOOK_PREVIEW)} more facts</button>` : ""}
-      <p class="bf-note">These facts are written in our own words from reading the books (originally in Bangla); each gives its book and page.</p>
     </section>`;
 }
 panelContent.addEventListener("click", (e) => {
@@ -91,7 +90,12 @@ function storyPage() {
 }
 
 let timelineEra = "all";
-function timelinePage() {
+let timelineView = "bar";   // "bar": one event at a time along the bar; "list": the full list
+let tlIndex = 0;
+let tlTimer = null;
+const tlEraName = (y) => eraOfYear(y)[0].replace(/\s*\(.*\)/, "");
+
+function timelineList() {
   const eras = ERA_STYLE.slice(0, 5);
   const chips = [`<button data-era="all" class="${timelineEra === "all" ? "on" : ""}">All</button>`]
     .concat(eras.map(([name, color]) => `<button data-era="${name}" style="--c:${color}" class="${timelineEra === name ? "on" : ""}">${name.replace(/\s*\(.*\)/, "")}</button>`))
@@ -104,28 +108,196 @@ function timelinePage() {
         <div class="tl-card"><p>${it.t}</p><div class="bf-foot">${it.site ? siteChip(it.site) : ""}<cite>${cite(it.s)}</cite></div></div>
       </li>`;
     }).join("");
+  return `<div class="era-chips">${chips}</div><ol class="timeline">${rows}</ol>`;
+}
+
+// time bar: one dot per event in its era colour; click a dot, drag, or use the arrow keys or buttons to move between events
+function timelineBar() {
+  const N = TIMELINE.length;
+  const bands = [];
+  TIMELINE.forEach((it, i) => {
+    const [name, color] = eraOfYear(it.y);
+    const last = bands[bands.length - 1];
+    if (last && last.name === name) last.n++;
+    else bands.push({ name, color, n: 1, first: i, y: it.y });
+  });
+  const bandHtml = bands.map((b) => `<div class="tlx-band" style="flex:${b.n};--c:${b.color}" title="${b.name}">
+      ${b.n >= 4 ? `<span>${b.name.replace(/\s*\(.*\)/, "")}</span>` : ""}</div>`).join("");
+  const dots = TIMELINE.map((it, i) => `<button class="tlx-dot" data-tl="${i}" style="left:${((i + 0.5) / N) * 100}%;--c:${eraOfYear(it.y)[1]}" aria-label="${bnNum(it.y)}"></button>`).join("");
+  const ticks = bands.map((b) => `<span style="left:${((b.first + 0.5) / N) * 100}%">${bnNum(b.y)}</span>`).join("");
+  const jumps = bands.map((b) => `<button data-tl="${b.first}" style="--c:${b.color}">${b.name.replace(/\s*\(.*\)/, "")}</button>`).join("");
+  return `<div class="era-chips tlx-jumps">${jumps}</div>
+    <div class="tlx-track" id="tlx-track">
+      <div class="tlx-bands">${bandHtml}</div>
+      <div class="tlx-dots">${dots}<div class="tlx-thumb" id="tlx-thumb"></div></div>
+      <div class="tlx-ticks">${ticks}</div>
+    </div>
+    <div class="tlx-stage">
+      <button class="tlx-step" data-step="-1" id="tlx-prev" aria-label="Previous event">‹</button>
+      <article class="tlx-card" id="tlx-card"></article>
+      <button class="tlx-step" data-step="1" id="tlx-next" aria-label="Next event">›</button>
+    </div>
+    <div class="tlx-ctrl">
+      <button id="tlx-play" data-play>▶ Play</button>
+      <span class="tlx-hint">Use ← →, click a dot or drag along the bar</span>
+    </div>`;
+}
+
+function tlCardHtml(i) {
+  const it = TIMELINE[i];
+  const [, color] = eraOfYear(it.y);
+  const byKey = tlPeopleByKey();
+  const people = ((typeof EVENT_PEOPLE !== "undefined" && EVENT_PEOPLE[i]) || []).map((k) => byKey.get(k)).filter(Boolean);
+  const faces = people.map((p) => p.img
+    ? `<a class="tlx-face" href="#legends-p_${p.key}"><img src="${p.img.src}" alt="${p.name}"><span>${p.name}</span></a>`
+    : `<a class="tlx-name" href="#legends-p_${p.key}">${p.name}</a>`).join("");
+  return `<div class="tlx-when" style="--c:${color}">
+      <span class="tlx-year">${bnNum(it.y)}</span>
+      <span class="tlx-era">${tlEraName(it.y)}</span>
+      <span class="tlx-pos">${bnNum(i + 1)} / ${bnNum(TIMELINE.length)}</span>
+    </div>
+    <div class="tlx-main${people.some((p) => p.img) ? " has-faces" : ""}">
+      <p class="tlx-text">${it.t}</p>
+      ${faces ? `<div class="tlx-people">${faces}</div>` : ""}
+    </div>
+    <div class="bf-foot">${it.site ? siteChip(it.site) : ""}<cite>${cite(it.s)}</cite></div>`;
+}
+
+let tlPeopleMap = null;
+function tlPeopleByKey() {
+  if (!tlPeopleMap) tlPeopleMap = new Map(typeof PEOPLE_GROUPS === "undefined" ? [] : PEOPLE_GROUPS.flatMap((g) => g.people).map((p) => [p.key, p]));
+  return tlPeopleMap;
+}
+
+function tlShow(i, dir) {
+  const N = TIMELINE.length;
+  tlIndex = Math.max(0, Math.min(N - 1, i));
+  const card = document.getElementById("tlx-card");
+  if (!card) return;
+  card.innerHTML = tlCardHtml(tlIndex);
+  card.style.setProperty("--c", eraOfYear(TIMELINE[tlIndex].y)[1]);
+  if (!REDUCED_MOTION && dir) {
+    card.classList.remove("in-l", "in-r");
+    void card.offsetWidth;
+    card.classList.add(dir > 0 ? "in-r" : "in-l");
+  }
+  const thumb = document.getElementById("tlx-thumb");
+  thumb.style.left = `${((tlIndex + 0.5) / N) * 100}%`;
+  thumb.style.setProperty("--c", eraOfYear(TIMELINE[tlIndex].y)[1]);
+  readerBody.querySelectorAll(".tlx-dot").forEach((d, k) => d.classList.toggle("on", k === tlIndex));
+  const era = eraOfYear(TIMELINE[tlIndex].y)[0];
+  readerBody.querySelectorAll(".tlx-jumps button").forEach((b) => b.classList.toggle("on", eraOfYear(TIMELINE[+b.dataset.tl].y)[0] === era));
+  const prev = document.getElementById("tlx-prev"), next = document.getElementById("tlx-next");
+  prev.disabled = tlIndex === 0;
+  next.disabled = tlIndex === N - 1;
+  prev.dataset.y = tlIndex > 0 ? bnNum(TIMELINE[tlIndex - 1].y) : "";
+  next.dataset.y = tlIndex < N - 1 ? bnNum(TIMELINE[tlIndex + 1].y) : "";
+}
+
+function tlStop() {
+  if (tlTimer) clearInterval(tlTimer);
+  tlTimer = null;
+  const b = document.getElementById("tlx-play");
+  if (b) { b.textContent = "▶ Play"; b.classList.remove("on"); }
+}
+function tlPlay() {
+  if (tlTimer) return tlStop();
+  if (tlIndex >= TIMELINE.length - 1) tlShow(0, 1);
+  const b = document.getElementById("tlx-play");
+  b.textContent = "❚❚ Pause";
+  b.classList.add("on");
+  tlTimer = setInterval(() => {
+    if (currentPage !== "timeline" || !document.getElementById("tlx-card")) return tlStop();
+    if (tlIndex >= TIMELINE.length - 1) return tlStop();
+    tlShow(tlIndex + 1, 1);
+  }, 6500);
+}
+
+function timelinePage() {
+  tlStop();
+  const toggle = timelineView === "bar"
+    ? `<button class="tlx-view" data-view="list">☰ Show all events as a list</button>`
+    : `<button class="tlx-view" data-view="bar">◉ One event at a time</button>`;
   return `<header class="page-head">
       <div class="kicker">Year by year</div>
       <h1>Timeline</h1>
       <p>From a seventh-century gold coin to Dhaka University; each event is coloured to match the era colours on the map.</p>
-      <div class="era-chips">${chips}</div>
+      ${toggle}
     </header>
-    <ol class="timeline">${rows}</ol>`;
+    ${timelineView === "bar" ? timelineBar() : timelineList()}`;
+}
+
+function tlAfterRender() {
+  if (currentPage !== "timeline" || timelineView !== "bar" || !document.getElementById("tlx-card")) return;
+  tlShow(tlIndex, 0);
+  const track = document.getElementById("tlx-track");
+  const at = (e) => {
+    const r = track.getBoundingClientRect();
+    return Math.floor(((e.clientX - r.left) / r.width) * TIMELINE.length);
+  };
+  let dragging = false;
+  track.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    track.setPointerCapture(e.pointerId);
+    tlStop();
+    const i = at(e);
+    if (i !== tlIndex) tlShow(i, i > tlIndex ? 1 : -1);
+  });
+  track.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const i = Math.max(0, Math.min(TIMELINE.length - 1, at(e)));
+    if (i !== tlIndex) tlShow(i, 0);
+  });
+  const end = () => { dragging = false; };
+  track.addEventListener("pointerup", end);
+  track.addEventListener("pointercancel", end);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (currentPage !== "timeline" || timelineView !== "bar" || !document.getElementById("tlx-card")) return;
+  if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    e.preventDefault();
+    tlStop();
+    const d = e.key === "ArrowRight" ? 1 : -1;
+    tlShow(tlIndex + d, d);
+  }
+});
+
+// ---- people of Dhaka: everyone in the timeline and legends, by era ----
+function personCard(p) {
+  const pic = p.img
+    ? `<figure class="pp-pic"><img src="${p.img.src}" alt="${p.name}" loading="lazy">
+        <figcaption>${p.img.cap} · <a href="${p.img.page}" target="_blank" rel="noopener">${p.img.by}</a>, ${p.img.lic}</figcaption></figure>`
+    : "";
+  const chips = (p.sites || []).map((id) => siteChip(id)).join("");
+  return `<article class="person${p.img ? "" : " no-pic"}" id="ch-p_${p.key}">
+      ${pic}
+      <div class="pp-body">
+        <h3>${p.name}</h3>
+        <div class="pp-life">${p.life}${p.role ? ` · ${p.role}` : ""}</div>
+        <p>${p.bio}</p>
+        ${chips ? `<div class="pp-site">${chips}</div>` : ""}
+      </div>
+    </article>`;
 }
 
 function legendsPage() {
-  const cards = LEGENDS.map((it) => `
-    <article class="legend-card">
-      <h3>${it.title}</h3>
-      <p>${it.t}</p>
-      <div class="bf-foot">${it.site ? siteChip(it.site) : ""}<cite>${cite(it.s)}</cite></div>
-    </article>`).join("");
+  if (typeof PEOPLE_GROUPS === "undefined") return "";
+  const total = PEOPLE_GROUPS.reduce((n, g) => n + g.people.length, 0);
+  const nav = PEOPLE_GROUPS.map((g) =>
+    `<button class="pp-jump" onclick="document.getElementById('pg-${g.key}').scrollIntoView({behavior:'smooth'})">${g.title} <span>${bnNum(g.people.length)}</span></button>`).join("");
+  const groups = PEOPLE_GROUPS.map((g) => `
+    <section class="people-sec" id="pg-${g.key}">
+      <h2>${g.title} <small>${g.sub}</small></h2>
+      <div class="people-grid">${g.people.map(personCard).join("")}</div>
+    </section>`).join("");
   return `<header class="page-head">
-      <div class="kicker">Told by the people</div>
-      <h1>Legends</h1>
-      <p>Dhaka's stone and brick are wrapped in stories: a hall seen in a dream, a weeping princess, a city measured by the sound of drums. They are not history, but they are the history of the city's imagination; what historians said about each is given alongside.</p>
-    </header>
-    <div class="legend-grid">${cards}</div>`;
+      <div class="kicker">The people in Dhaka's story</div>
+      <h1>People of Dhaka</h1>
+      <p>Everyone named in the timeline and the legends: sultans, governors, saints, nawabs, merchants, travellers and ordinary people, ${bnNum(total)} in all. The short bios are written in our own words from the books and accepted history; a picture is shown only where a real picture of the person exists.</p>
+      <div class="pp-nav">${nav}</div>
+    </header>${groups}`;
 }
 
 function sourcesPage() {
@@ -137,6 +309,11 @@ function sourcesPage() {
     ? `<h2>Photo credits</h2><p>All photos are from Wikimedia Commons, under free licences.</p><ul class="credits">${PHOTO_CREDITS.map((c) =>
       `<li>${c.site ? siteChip(c.site) : ""} <a href="${c.page}" target="_blank" rel="noopener">${c.file.replace(/^File:/, "")}</a> — ${c.artist || "Unknown"}, ${c.license}</li>`).join("")}</ul>`
     : "";
+  const peoplePics = typeof PEOPLE_GROUPS !== "undefined" ? PEOPLE_GROUPS.flatMap((g) => g.people).filter((p) => p.img) : [];
+  const peopleCredits = peoplePics.length
+    ? `<h2>Pictures of people</h2><ul class="credits">${peoplePics.map((p) =>
+      `<li><strong>${p.name}</strong> (${p.img.cap}) — <a href="${p.img.page}" target="_blank" rel="noopener">${p.img.by}</a>, ${p.img.lic}</li>`).join("")}</ul>`
+    : "";
   return `<header class="page-head">
       <div class="kicker">Where we learned it</div>
       <h1>Sources</h1>
@@ -146,7 +323,15 @@ function sourcesPage() {
       <ul class="books">${books}</ul>
       <p>Everything on this website is written in our own words from facts found in the books above (all in Bangla; the English text is our translation of our own notes). No passage is copied from the books; each fact gives the book and printed page so that interested readers can find the details in the original. Page numbers follow the editions we used.</p>
       <p>Our thanks to the authors: they showed the way to love Dhaka. Buy and read the books for the full story.</p>
+      <h2>About the map, analysis and data</h2>
+      <ul class="about-notes">
+        <li><strong>Book facts:</strong> These facts are written in our own words from reading the books (originally in Bangla); each gives its book and page.</li>
+        <li><strong>City growth:</strong> Heritage sites use this map's own points; the other places (such as the Pagla bridge, Narinda bridge and the University of Dhaka) were found on OpenStreetMap, a few as the approximate centre of a neighbourhood. The river line and the walk from one building to the next follow today's OpenStreetMap streets; the walking routes were worked out with the FOSSGIS OSRM router. These are today's streets, not the exact Mughal-era paths. Where the walk would have to cross a river or the whole city, no route is drawn. Heritage whose date is known only to the century sits at the middle of that century, marked “approx.”.</li>
+        <li><strong>Nearby analysis:</strong> DAP physical feature survey (private data): buildings, roads, bridges, footpaths, water bodies, fire stations and other facilities, in a 1 km circle around each site. Only summaries are shown; no single building's data is published. Sub-indices and the overall index run 0–100, relative across the 80 sites; higher means more risk. The 20 ft engine road, 100 m hose reach and 200 m water distance are assumptions of this analysis.</li>
+        <li><strong>3D view:</strong> Only 50 m cell averages are shown, and only within 1 km of the sites. Cells with fewer than 5 buildings are left out. No single building's shape or data is here. Our own calculation from the building survey; basemap © OpenStreetMap.</li>
+      </ul>
       ${credits}
+      ${peopleCredits}
     </section>`;
 }
 
@@ -154,6 +339,7 @@ const RENDER = { story: storyPage, timeline: timelinePage, legends: legendsPage,
 let currentPage = null;
 
 function showPage(name, anchor) {
+  if (name && name !== "three" && !RENDER[name]) return;   // the page's file has not loaded yet (e.g. growth-ui.js)
   currentPage = name;
   navLinks.forEach((a) => a.classList.toggle("on", a.dataset.page === (name || "map")));
   document.body.classList.toggle("reading", !!name);
@@ -167,8 +353,11 @@ function showPage(name, anchor) {
     window.show3D();
     return;
   }
+  readerBody.classList.toggle("wide", name === "growth");
   readerBody.innerHTML = RENDER[name]();
   reader.classList.remove("hidden");
+  if (name === "timeline") tlAfterRender();
+  if (name === "growth" && window.growthAfterRender) growthAfterRender();
   const target = anchor && document.getElementById(anchor);
   if (target) target.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
   else reader.scrollTop = 0;
@@ -176,7 +365,7 @@ function showPage(name, anchor) {
 
 function pageFromHash() {
   const h = decodeURIComponent(location.hash.slice(1));
-  const m = h.match(/^(story|timeline|legends|sources|three)(?:-(\w+))?$/);
+  const m = h.match(/^(story|timeline|legends|growth|sources|three)(?:-(\w+))?$/);
   return m ? { name: m[1], anchor: m[2] ? `ch-${m[2]}` : null } : null;
 }
 
@@ -199,7 +388,30 @@ readerBody.addEventListener("click", (e) => {
   if (chip) {
     timelineEra = chip.dataset.era;
     readerBody.innerHTML = timelinePage();
+    return;
   }
+  const view = e.target.closest("[data-view]");
+  if (view) {
+    timelineView = view.dataset.view;
+    readerBody.innerHTML = timelinePage();
+    tlAfterRender();
+    return;
+  }
+  const step = e.target.closest("[data-step]");
+  if (step) {
+    tlStop();
+    const d = +step.dataset.step;
+    tlShow(tlIndex + d, d);
+    return;
+  }
+  const jump = e.target.closest(".tlx-jumps [data-tl]");
+  if (jump) {
+    tlStop();
+    const i = +jump.dataset.tl;
+    tlShow(i, i > tlIndex ? 1 : -1);
+    return;
+  }
+  if (e.target.closest("[data-play]")) tlPlay();
 });
 
 document.getElementById("nav-map").addEventListener("click", (e) => {

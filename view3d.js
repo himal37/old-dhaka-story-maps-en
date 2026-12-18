@@ -94,9 +94,7 @@
       <label>Go to a site
         <select id="v3-site"><option value="">— choose a site —</option>${opts}</select>
       </label>
-      <p class="v3-note">To rotate: right-click or Ctrl-drag. On a phone, rotate and tilt with two fingers.</p>
-      <p class="v3-note">Privacy: only 50 m cell averages are shown, and only within 1 km of the sites. Cells with fewer than 5 buildings are left out. No single building's shape or data is here.</p>
-      <p class="v3-note">Source: our own calculation from the building survey; basemap © OpenStreetMap.</p>`;
+      <p class="v3-note">To rotate: right-click or Ctrl-drag. On a phone, rotate and tilt with two fingers.</p>`;
   }
 
   function flyToSite(order) {
