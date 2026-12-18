@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dhaka Heritage Map</title>
+<meta name="description" content="An interactive map and walking trail of 80 historic buildings and heritage sites in Dhaka, Bangladesh." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@500;600;700&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="trail-title">Heritage Trail</h1>
+      <p class="subtitle">Click a numbered marker on the map to learn about each site</p>
+    </div>
+    <nav class="topnav" aria-label="Pages">
+      <a href="#map" id="nav-map" data-page="map" class="on">Map</a>
+      <a href="#story" data-page="story">Story of Dhaka</a>
+      <a href="#timeline" data-page="timeline">Timeline</a>
+      <a href="#legends" data-page="legends">Legends</a>
+      <a href="#three" data-page="three">3D view</a>
+      <a href="#sources" data-page="sources">Sources</a>
+    </nav>
+  </header>
+
+  <div class="app">
+    <div id="map"></div>
+
+    <button id="measure-toggle" class="measure-toggle">📏 Measure distance</button>
+
+    <div class="mode-box">
+      <label for="color-mode">Colour markers by:</label>
+      <select id="color-mode">
+        <option value="default">Era</option>
+        <option value="status">Listing status</option>
+        <option value="access">Fire risk</option>
+        <option value="pressure">Development pressure</option>
+      </select>
+      <div id="legend" class="legend"></div>
+    </div>
+
+    <div id="measure-result" class="measure-result hidden">
+      <div id="measure-result-text"></div>
+      <button id="measure-clear">Clear</button>
+    </div>
+
+    <section id="reader" class="reader hidden" aria-live="polite">
+      <div id="reader-body" class="reader-body"></div>
+    </section>
+
+    <section id="view3d" class="view3d hidden">
+      <div id="map3d"></div>
+      <div class="v3-panel"></div>
+    </section>
+
+    <aside id="panel" class="panel hidden">
+      <button id="close-panel" aria-label="Close">&times;</button>
+      <div id="panel-content"></div>
+      <div class="panel-nav">
+        <button id="prev-site">&larr; Previous site</button>
+        <button id="next-site">Next site &rarr;</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="links.js"></script>
+  <script src="stories.js"></script>
+  <script src="photos.js" onerror="void 0"></script>
+  <script src="script.js"></script>
+  <script src="view3d.js"></script>
+  <script src="stories-ui.js"></script>
+</body>
+</html>
