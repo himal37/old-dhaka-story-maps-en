@@ -136,8 +136,14 @@ async function fetchWalkingRoute(a, b) {
   };
 }
 
+// routes.js holds the walking routes saved ahead of time; only legs missing
+// from it (for example after the site list changes) are fetched live
+const SAVED_LEGS = typeof WALKING_LEGS !== "undefined" ? WALKING_LEGS : {};
+
 async function loadWalkingRoutes() {
   for (let i = 0; i < sites.length - 1; i++) {
+    const saved = SAVED_LEGS[`${sites[i].id}-${sites[i + 1].id}`];
+    if (saved) { legs[i] = saved; continue; }
     try {
       legs[i] = await fetchWalkingRoute(sites[i].coords, sites[i + 1].coords);
     } catch (err) {
