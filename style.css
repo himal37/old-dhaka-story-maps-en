@@ -1192,3 +1192,7 @@ body { background: var(--paper-grain), var(--paper-stain), var(--ivory); font-fa
 /* vector basemap (basemap.js): keep MapLibre's layer positioned like a Leaflet layer */
 .leaflet-gl-layer.maplibregl-map { position: absolute; overflow: visible; }
 .leaflet-container { overflow: hidden; }
+
+/* education / takedown notice at the top of the Sources page */
+.use-notice { margin: 0 0 22px; padding: 14px 18px; background: #fbf4e2; border: 1px solid var(--gilt); border-left: 4px solid var(--madder); color: var(--text); line-height: 1.6; }
+.use-notice a { color: var(--madder); font-weight: 600; }

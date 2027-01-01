@@ -319,6 +319,11 @@ function sourcesPage() {
       <h1>Sources</h1>
     </header>
     <section class="sources">
+      <div class="use-notice">
+        <strong>For education only.</strong> This website is a non-commercial, educational project. It is not sold and earns no money.
+        If you own a photo, text or other media used here and have any concern about it, please email
+        <a href="mailto:rhhimal37@gmail.com">rhhimal37@gmail.com</a> and we will remove it.
+      </div>
       <h2>Books</h2>
       <ul class="books">${books}</ul>
       <p>The text on this website is summarised from the books above (all in Bangla) and translated into English. No passage is copied; each fact gives the book and printed page so that readers can find the details in the original. Page numbers follow the editions used.</p>
