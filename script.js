@@ -99,7 +99,7 @@ let trailLine = L.polyline(pathCoords, {
   className: "trail-dashed" // moving dash while the route loads
 }).addTo(map);
 
-map.fitBounds(trailLine.getBounds(), { padding: [40, 40] });
+map.fitBounds(trailLine.getBounds(), { padding: [40, 40], animate: false });
 
 // legs[i] = walking info between sites[i] and sites[i+1]
 // { distanceM, durationS, geometry } — geometry is an array of [lat,lng]
@@ -165,7 +165,6 @@ async function loadWalkingRoutes() {
       opacity: 0.6,
       className: "trail-solid"
     }).addTo(map);
-    drawLine(trailLine);
   }
 }
 
@@ -765,6 +764,7 @@ function highlightMarker(idx) {
 
 let freshTimer = null;
 
+let firstOpen = true;
 function openSite(idx) {
   currentIndex = idx;
   const site = sites[idx];
@@ -792,8 +792,12 @@ function openSite(idx) {
   if (window.innerWidth > 700 && panelW) {
     target = map.unproject(map.project(target, z).add([panelW / 2, 0]), z);
   }
-  if (REDUCED_MOTION) map.setView(target, z);
-  else map.flyTo(target, z, { duration: 1.1 });
+  // no zoom animation: while Leaflet animates a zoom it stretches the drawn
+  // routes and rings, which showed as big flashing blobs. The first view
+  // jumps straight there; later moves only pan when the zoom stays the same.
+  if (REDUCED_MOTION || firstOpen) map.setView(target, z, { animate: false });
+  else map.setView(target, z, { animate: z === map.getZoom() });
+  firstOpen = false;
 
   prevBtn.disabled = idx === 0;
   nextBtn.disabled = idx === sites.length - 1;
