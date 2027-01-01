@@ -329,7 +329,7 @@ path.trail-dashed { animation: fadeIn 1s ease both, march 1.1s linear infinite; 
 
 /* warm, old-paper basemap */
 #map { background: #efe5d2; }
-.leaflet-tile-pane { filter: grayscale(0.35) sepia(0.55) saturate(0.7) hue-rotate(-8deg) brightness(1.04) contrast(0.9); }
+.leaflet-tile-pane img.leaflet-tile { filter: grayscale(0.35) sepia(0.55) saturate(0.7) hue-rotate(-8deg) brightness(1.04) contrast(0.9); }
 .leaflet-container { font-family: inherit; }
 
 /* serif type for titles */
@@ -398,7 +398,7 @@ path.trail-dashed { animation: fadeIn 1s ease both, march 1.1s linear infinite; 
   width: 28px; height: 28px;
   border-radius: 50%;
   border: 2px solid #c9a227;
-  animation: ripple 2.4s ease-out infinite;
+  animation: ripple 2.4s ease-out 3;
   pointer-events: none;
 }
 .hm.active::after { animation-delay: 1.2s; }
@@ -478,7 +478,7 @@ path.trail-dashed { animation: fadeIn 1s ease both, march 1.1s linear infinite; 
 }
 
 #map { background: #ebe5d9; }
-.leaflet-tile-pane { filter: grayscale(0.55) sepia(0.32) saturate(0.85) brightness(1.05) contrast(0.88); }
+.leaflet-tile-pane img.leaflet-tile { filter: grayscale(0.55) sepia(0.32) saturate(0.85) brightness(1.05) contrast(0.88); }
 
 .topbar {
   background: var(--ink);
@@ -1035,7 +1035,7 @@ body { background: var(--paper-grain), var(--paper-stain), var(--ivory); font-fa
 .hm-num { background: #2e1c0f; color: #f1dfb8; }
 
 /* (comment) */
-.leaflet-tile-pane { filter: sepia(0.7) saturate(0.95) hue-rotate(-6deg) contrast(0.92) brightness(0.96) !important; }
+.leaflet-tile-pane img.leaflet-tile { filter: sepia(0.7) saturate(0.95) hue-rotate(-6deg) contrast(0.92) brightness(0.96) !important; }
 .gx-tiles { filter: none !important; }
 #map, .gx-map { background: #d9c49a; }
 #map::after, .gx-map::after {

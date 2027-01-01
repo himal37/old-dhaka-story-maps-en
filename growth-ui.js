@@ -79,7 +79,7 @@ function growthAfterRender() {
   if (gxMap) { gxMap.remove(); gxMap = null; }
   gxToken++;
   gxPlaying = false;
-  gxMap = L.map("gx-map", { zoomControl: true, scrollWheelZoom: false });
+  gxMap = L.map("gx-map", { zoomControl: true, scrollWheelZoom: false, fadeAnimation: false });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18, className: "gx-tiles",
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',

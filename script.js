@@ -51,7 +51,7 @@ sites.forEach((site, index) => {
 const centerLat = sites.reduce((s, p) => s + p.coords[0], 0) / sites.length;
 const centerLng = sites.reduce((s, p) => s + p.coords[1], 0) / sites.length;
 
-const map = L.map("map", { zoomControl: false }).setView([centerLat, centerLng], 14);
+const map = L.map("map", { zoomControl: false, fadeAnimation: false }).setView([centerLat, centerLng], 14);
 L.control.zoom({ position: "bottomleft", zoomInTitle: "Zoom in", zoomOutTitle: "Zoom out" }).addTo(map);
 
 // ---- animation helpers ----
