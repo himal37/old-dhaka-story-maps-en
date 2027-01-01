@@ -1,5 +1,5 @@
 // Basemap: OpenFreeMap vector tiles (OpenStreetMap data, free, no key), drawn in
-// our own old-paper palette instead of tinting a raster map with a CSS filter.
+// an old-paper palette.
 // Falls back to plain OpenStreetMap tiles if MapLibre or the style cannot load.
 
 const BASEMAP_STYLE_URL = "https://tiles.openfreemap.org/styles/positron";

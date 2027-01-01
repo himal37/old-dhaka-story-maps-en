@@ -50,7 +50,7 @@ function bookHtml(site) {
   const items = SITE_BOOK[String(site.id)];
   if (!items || !items.length) {
     return `<section class="book-facts empty"><h3>From the books</h3>
-      <p class="bf-none">The four books we read have no separate account of this site. For the history of the whole city, see <a href="#story">Story of Dhaka</a>.</p></section>`;
+      <p class="bf-none">The four books have no separate account of this site. For the history of the whole city, see <a href="#story">Story of Dhaka</a>.</p></section>`;
   }
   const more = items.length > BOOK_PREVIEW;
   return `<section class="book-facts">
@@ -84,7 +84,7 @@ function storyPage() {
   return `<header class="page-head">
       <div class="kicker">From four books</div>
       <h1>Story of Dhaka</h1>
-      <p>A capital for four centuries, the city of muslin, a meeting place of many peoples. We have told the city's story in our own words from the books of Ahmad Hasan Dani, Muntassir Mamoon and Nazir Hossain. Each chapter ends with its sites on the map: click one to go there.</p>
+      <p>The history of Dhaka in eight chapters, based on the books of Ahmad Hasan Dani, Muntassir Mamoon and Nazir Hossain. Each chapter ends with its sites on the map: click one to go there.</p>
       <nav class="toc">${toc}</nav>
     </header>${chapters}`;
 }
@@ -295,7 +295,7 @@ function legendsPage() {
   return `<header class="page-head">
       <div class="kicker">The people in Dhaka's story</div>
       <h1>People of Dhaka</h1>
-      <p>Everyone named in the timeline and the legends: sultans, governors, saints, nawabs, merchants, travellers and ordinary people, ${bnNum(total)} in all. The short bios are written in our own words from the books and accepted history; a picture is shown only where a real picture of the person exists.</p>
+      <p>Everyone named in the timeline and the legends: sultans, governors, saints, nawabs, merchants, travellers and ordinary people, ${bnNum(total)} in all. The short bios are based on the books and accepted history; a picture is shown only where a real picture of the person exists.</p>
       <div class="pp-nav">${nav}</div>
     </header>${groups}`;
 }
@@ -321,14 +321,14 @@ function sourcesPage() {
     <section class="sources">
       <h2>Books</h2>
       <ul class="books">${books}</ul>
-      <p>Everything on this website is written in our own words from facts found in the books above (all in Bangla; the English text is our translation of our own notes). No passage is copied from the books; each fact gives the book and printed page so that interested readers can find the details in the original. Page numbers follow the editions we used.</p>
-      <p>Our thanks to the authors: they showed the way to love Dhaka. Buy and read the books for the full story.</p>
+      <p>The text on this website is summarised from the books above (all in Bangla) and translated into English. No passage is copied; each fact gives the book and printed page so that readers can find the details in the original. Page numbers follow the editions used.</p>
+      <p>The full story is in the books, with thanks to their authors.</p>
       <h2>About the map, analysis and data</h2>
       <ul class="about-notes">
-        <li><strong>Book facts:</strong> These facts are written in our own words from reading the books (originally in Bangla); each gives its book and page.</li>
+        <li><strong>Book facts:</strong> Summarised from the books (originally in Bangla); each gives its book and page.</li>
         <li><strong>City growth:</strong> Heritage sites use this map's own points; the other places (such as the Pagla bridge, Narinda bridge and the University of Dhaka) were found on OpenStreetMap, a few as the approximate centre of a neighbourhood. The river line and the walk from one building to the next follow today's OpenStreetMap streets; the walking routes were worked out with the FOSSGIS OSRM router. These are today's streets, not the exact Mughal-era paths. Where the walk would have to cross a river or the whole city, no route is drawn. Heritage whose date is known only to the century sits at the middle of that century, marked “approx.”.</li>
         <li><strong>Nearby analysis:</strong> DAP physical feature survey (private data): buildings, roads, bridges, footpaths, water bodies, fire stations and other facilities, in a 1 km circle around each site. Only summaries are shown; no single building's data is published. Sub-indices and the overall index run 0–100, relative across the 80 sites; higher means more risk. The 20 ft engine road, 100 m hose reach and 200 m water distance are assumptions of this analysis.</li>
-        <li><strong>3D view:</strong> Only 50 m cell averages are shown, and only within 1 km of the sites. Cells with fewer than 5 buildings are left out. No single building's shape or data is here. Our own calculation from the building survey; basemap © OpenStreetMap.</li>
+        <li><strong>3D view:</strong> Only 50 m cell averages are shown, and only within 1 km of the sites. Cells with fewer than 5 buildings are left out. No single building's shape or data is here. Calculated from the building survey; basemap © OpenStreetMap.</li>
       </ul>
       ${credits}
       ${peopleCredits}

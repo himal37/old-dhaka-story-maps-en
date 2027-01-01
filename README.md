@@ -1,6 +1,6 @@
 # Dhaka Heritage Map
 
-An interactive web map of 80 historic buildings and heritage sites in Dhaka, Bangladesh, built as an urban planning portfolio project. (A Bangla edition of the same site also exists.)
+An interactive web map of 80 historic buildings and heritage sites in Dhaka, Bangladesh, built as an urban planning portfolio project. (There is also a Bangla edition.)
 
 ## What it shows
 
@@ -11,10 +11,10 @@ An interactive web map of 80 historic buildings and heritage sites in Dhaka, Ban
 - **3D view:** building height and density around each heritage site as 50 m grid columns (cell averages only; cells with fewer than 5 buildings removed), built with MapLibre.
 - **From the books:** facts for each site, with book and page references.
 
-## Methods in brief
+## Methods
 
 - **Surroundings:** a 1 km circle around every site, from the DAP physical feature survey (buildings, roads, bridges, footpaths, water bodies, fire stations). The survey is private, so only per-site summaries are published.
-- **Fire risk:** four parts, each scored 0–100 across the 80 sites and averaged:
+- **Fire risk:** four parts, each scored 0 to 100 across the 80 sites and averaged:
   1. *Reach*: drive from the nearest of 27 fire stations along roads at least 20 ft (6 m) wide, then the distance along lanes to the site; share of buildings more than 100 m from a wide road; share of lanes under 10 ft.
   2. *Spread*: building ground coverage within 1 km and within 100 m; share of katcha and semi-pucca structures.
   3. *Hazard*: share of factories, godowns, plastics, chemical and fuel buildings; petrol/CNG stations, gas and power sub-stations and oil depots within 1 km.
@@ -25,7 +25,7 @@ An interactive web map of 80 historic buildings and heritage sites in Dhaka, Ban
 
 ## Sources
 
-The history text is original writing in our own words, based on these Bangla books (page numbers are cited for every fact; the English text is our translation of our own notes):
+The history text is summarised from these Bangla books and translated into English. Page numbers are cited for every fact:
 
 - Ahmad Hasan Dani, *Kaler Sakshi Dhaka* (Bangla translation by Abu Jafar of *Dacca: A Record of Its Changing Fortunes*, 1956)
 - Muntassir Mamoon, *Dhaka Samagra*, volumes 1 and 2

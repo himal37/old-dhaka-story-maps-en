@@ -1,5 +1,4 @@
-// Heritage Trail Map — script.js
-// Uses Leaflet.js + OpenStreetMap tiles (free, no API key needed).
+// Heritage trail map, drawn with Leaflet and OpenStreetMap data.
 // Walking-route distances use the public OSRM demo server (free, no key,
 // but rate-limited — see README for self-hosting notes if traffic grows).
 
@@ -13,7 +12,7 @@ function toBn(value) {
 
 document.getElementById("trail-title").textContent = TRAIL_NAME;
 
-// ---- Fix 1: Spatially sort sites (Nearest Neighbor Algorithm) ----
+// ---- Order the sites by nearest neighbour ----
 function getSpatialDistance(a, b) {
   const R = 6371000;
   const toRad = (d) => (d * Math.PI) / 180;
@@ -23,7 +22,7 @@ function getSpatialDistance(a, b) {
 
 const sites = [];
 let unvisited = [...HERITAGE_SITES];
-let currentSite = unvisited[0]; // Starts the trail at the first site in your data.js file
+let currentSite = unvisited[0]; // Starts the trail at the first site in data.js
 sites.push(currentSite);
 unvisited = unvisited.filter(s => s.id !== currentSite.id);
 
@@ -361,7 +360,7 @@ function formatDistance(m) {
   return m >= 1000 ? `${toBn((m / 1000).toFixed(1))} km` : `${toBn(Math.round(m))} m`;
 }
 
-// ---- Fix 2: Calculate duration based on distance (3km/h for dense urban areas) ----
+// ---- Walking time from distance, at 3 km/h for dense streets ----
 function formatDuration(distanceM) {
   if (!distanceM) return "";
   const mins = Math.round(distanceM / 50); // 50 meters per minute
@@ -375,7 +374,7 @@ function nextStopHtml(idx) {
     return `<div class="site-distance">Calculating distance to the next site&hellip;</div>`;
   }
   return `<div class="site-distance">${formatDistance(leg.distanceM)}${formatDuration(
-    leg.distanceM // Replaced durationS with distanceM
+    leg.distanceM
   )} to the next site &rarr; ${sites[idx + 1].name}</div>`;
 }
 
@@ -916,7 +915,7 @@ async function handleMeasureClick(idx) {
 
   const label = result.geometry ? "Walking distance" : "Straight-line distance";
   measureResultText.textContent = `${label}: ${formatDistance(result.distanceM)}${formatDuration(
-    result.distanceM // Replaced durationS with distanceM here as well
+    result.distanceM
   )} — ${siteA.name} ↔ ${siteB.name}`;
 }
 

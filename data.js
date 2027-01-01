@@ -21,7 +21,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "Designed by Louis Kahn, this modernist masterpiece is the seat of the National Assembly of Bangladesh and one of the largest legislative complexes in the world.",
+    "description": "Seat of the National Assembly of Bangladesh, designed by Louis Kahn. It is one of the largest legislative complexes in the world.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.51,
@@ -122,7 +122,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A prominent Hindu temple complex and spiritual center in Dhaka, hosting major religious festivals like Ratha Yatra.",
+    "description": "A Hindu temple complex in Dhaka that hosts major festivals such as the Ratha Yatra.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.767,
@@ -225,7 +225,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "The Martyred Intellectuals Graveyard in Mirpur, dedicated to the scholars, doctors, and professionals lost in the 1971 war.",
+    "description": "The Martyred Intellectuals Graveyard in Mirpur, for the scholars, doctors and professionals killed in the 1971 war.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.837,
@@ -276,7 +276,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "Known as the Seven Domed Mosque, situated in Mohammadpur. A beautiful example of provincial Mughal architecture.",
+    "description": "Known as the Seven Domed Mosque, in Mohammadpur. An example of provincial Mughal architecture.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.92,
@@ -329,7 +329,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "Recognized as the National Temple of Bangladesh. It holds immense socio-cultural significance and is traditionally tied to the origin of the city's name.",
+    "description": "The National Temple of Bangladesh, traditionally linked to the origin of the city's name.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.82,
@@ -382,7 +382,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "An elevated mosque built on a high platform (tahkhana) with vaulted rooms underneath, demonstrating advanced Mughal engineering.",
+    "description": "A mosque on a high platform (tahkhana) with vaulted rooms underneath.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.881,
@@ -487,7 +487,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed – reported demolished",
     "status_key": "RAJUK listed - reported demolished",
     "images": [],
-    "description": "The former personal residence of Sheikh Mujibur Rahman, the founding father of Bangladesh. It now serves as a memorial museum.",
+    "description": "The former home of Sheikh Mujibur Rahman, the founding father of Bangladesh, now a memorial museum.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.848,
@@ -540,7 +540,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "Once a grand Mughal caravanserai built to house merchants and travelers. Today, only its southern gate facing the Buriganga remains.",
+    "description": "A Mughal caravanserai built to house merchants and travellers. Only its southern gate, facing the Buriganga, remains.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.831,
@@ -593,7 +593,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A prominent Sufi spiritual center and historic religious complex located in the Azimpur area.",
+    "description": "A Sufi centre and historic religious complex in the Azimpur area.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.845,
@@ -646,7 +646,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "Named after the Viceroy of India, Lord Northbrook. Known as Lalkuthi due to its striking red brick Indo-Saracenic design.",
+    "description": "Named after Lord Northbrook, Viceroy of India. It is known as Lalkuthi for its red brick Indo-Saracenic design.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.792,
@@ -699,7 +699,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "A grand 19th-century mansion built by Armenian businessman Stephen Arathoon, later purchased by the wealthy merchant Ruplal Das.",
+    "description": "A 19th-century mansion built by the Armenian businessman Stephen Arathoon and later bought by the merchant Ruplal Das.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.784,
@@ -752,7 +752,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "An unidentified historical tomb located near the Mohammadpur area, representing early Islamic funerary architecture.",
+    "description": "An unidentified tomb near Mohammadpur, an early example of Islamic funerary architecture.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.922,
@@ -805,7 +805,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "The official residence of the Vice-Chancellor of Dhaka University, featuring distinctive colonial-era architectural elements.",
+    "description": "The official residence of the Vice-Chancellor of Dhaka University, with colonial-era architectural elements.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.621,
@@ -858,7 +858,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "Designed by pioneering architect Muzharul Islam, this building represents a critical milestone in South Asian modernist architecture.",
+    "description": "Designed by the architect Muzharul Islam, an early work of modernist architecture in South Asia.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.584,
@@ -911,7 +911,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "Also designed by Muzharul Islam, integrating climate-responsive design elements like brise-soleil for natural cooling.",
+    "description": "Also designed by Muzharul Islam, with climate-responsive features such as brise-soleil for natural cooling.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.597,
@@ -963,7 +963,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A historic cafeteria at Dhaka University. It was originally a pavilion (Jalsaghar) for the Nawabs and later the epicenter of many political movements.",
+    "description": "A cafeteria at Dhaka University. It was first a pavilion (Jalsaghar) of the Nawabs and later the centre of many political movements.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.582,
@@ -1069,7 +1069,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A historical temple site situated in the older parts of Dhaka.",
+    "description": "A historic temple site in the older part of Dhaka.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.922,
@@ -1228,7 +1228,7 @@ const HERITAGE_SITES = [
     "status": "No formal listing found",
     "status_key": "No formal listing found",
     "images": [],
-    "description": "A historical Math and temple structure located in the densely clustered heritage zones of Old Dhaka.",
+    "description": "A historic Math and temple in the densely built part of Old Dhaka.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.777,
@@ -1281,7 +1281,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A prominent historic Hindu temple dedicated to Krishna and Radha.",
+    "description": "A historic Hindu temple dedicated to Krishna and Radha.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.72,
@@ -1334,7 +1334,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "An older mosque complex representing regional architectural adaptations in the peripheral areas of historic Dhaka.",
+    "description": "An older mosque complex on the edge of historic Dhaka, in a regional style.",
     "setting": {
       "coverage_class": "partial",
       "coverage": 0.349,
@@ -1491,7 +1491,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A historically significant botanical garden established by Narendra Narayan Roy Chaudhury, featuring rare indigenous and exotic plant species.",
+    "description": "A botanical garden established by Narendra Narayan Roy Chaudhury, with rare native and exotic plants.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.87,
@@ -1596,7 +1596,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "Another vital node in the Mughal river defense triangle, situated at the confluence of the Buriganga and Shitalakshya rivers.",
+    "description": "One of the three Mughal river forts that defended Dhaka, at the confluence of the Buriganga and Shitalakshya rivers.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.708,
@@ -1649,7 +1649,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "The headquarters of the Dhaka South City Corporation, blending modern administrative scale with elements of Islamic architecture.",
+    "description": "The headquarters of the Dhaka South City Corporation, a large modern office building with elements of Islamic architecture.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.749,
@@ -1700,7 +1700,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "The historic residential palace and official seat of the Nawabs of Dhaka, prominently situated along the Buriganga River front.",
+    "description": "The former palace and official seat of the Nawabs of Dhaka, on the bank of the Buriganga.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.833,
@@ -1753,7 +1753,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A prominent circular pond in Islampur excavated by the Nawabs of Dhaka to ensure fresh water supply for Ahsan Manzil.",
+    "description": "A circular pond in Islampur dug by the Nawabs of Dhaka to supply fresh water to Ahsan Manzil.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.844,
@@ -1805,7 +1805,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A historic Christian cemetery located in Wari, containing graves dating back to the colonial period.",
+    "description": "A Christian cemetery in Wari, with graves from the colonial period.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.913,
@@ -1857,7 +1857,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "Designed by Daniel Dunham and Bob Boughey. Known for its iconic parasol canopy roof structure designed for tropical climates.",
+    "description": "Designed by Daniel Dunham and Bob Boughey, and known for its parasol canopy roof, designed for a tropical climate.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.82,
@@ -1908,7 +1908,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "The official residence and principal workplace of the President of Bangladesh, originally built as the Governor's House.",
+    "description": "The official residence and workplace of the President of Bangladesh, originally built as the Governor's House.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.766,
@@ -1958,7 +1958,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "One of the oldest surviving structures in the city, historically marking the northern boundary of Mughal Dhaka.",
+    "description": "One of the oldest surviving structures in the city. It marked the northern boundary of Mughal Dhaka.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.585,
@@ -2166,7 +2166,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "An elegant, Corinthian-columned mansion holding significant political history as the birthplace of the Awami League.",
+    "description": "A mansion with Corinthian columns, known as the birthplace of the Awami League.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.894,
@@ -2218,7 +2218,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "A sultanate-era mosque built by Baba Saleh in the port area of Narayanganj, showcasing exquisite terracotta art.",
+    "description": "A Sultanate-era mosque built by Baba Saleh in the port area of Narayanganj, with terracotta decoration.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.866,
@@ -2271,7 +2271,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "Originally built during the Mughal period, this large religious edifice serves as the main Imambara for the Shia community in Dhaka.",
+    "description": "Built in the Mughal period, the main Imambara of the Shia community in Dhaka.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.801,
@@ -2324,7 +2324,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "Renowned for its striking 1930s renovation featuring intricate star motifs executed in 'Chinitikri' (china clay mosaic) craftsmanship.",
+    "description": "Known for its 1930s renovation, with star motifs in 'Chinitikri' (china clay mosaic) work.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.887,
@@ -2377,7 +2377,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "The Church of Holy Resurrection, built by Armenian merchants who dominated trade in Bengal. A quiet reminder of Dhaka's cosmopolitan past.",
+    "description": "The Church of Holy Resurrection, built by Armenian merchants who dominated trade in Bengal.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.856,
@@ -2429,7 +2429,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A prominent historic building on the riverfront that now houses the Bulbul Academy of Fine Arts (BAFA).",
+    "description": "A historic building on the riverfront that now houses the Bulbul Academy of Fine Arts (BAFA).",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.822,
@@ -2482,7 +2482,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A historic Catholic church closely associated with the establishment of formal missionary education in Old Dhaka.",
+    "description": "A historic Catholic church linked to the start of formal missionary education in Old Dhaka.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.844,
@@ -2640,7 +2640,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "An intricately detailed historic temple dedicated to Lord Vishnu and Goddess Lakshmi.",
+    "description": "A historic temple with detailed ornament, dedicated to Lord Vishnu and Goddess Lakshmi.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.925,
@@ -2693,7 +2693,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "Also known as Qasabtuly Jame Masjid, noted for its brilliant Chinitikri (broken china) decoration.",
+    "description": "Also known as Qasabtuly Jame Masjid, noted for its Chinitikri (broken china) decoration.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.896,
@@ -2746,7 +2746,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A major community mosque in the bustling Bongshal area, deeply tied to the local heritage.",
+    "description": "A large community mosque in the Bongshal area.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.931,
@@ -2799,7 +2799,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "The Dhaka branch of the Ramakrishna Mission, functioning as a major center for spiritual and philanthropic activities.",
+    "description": "The Dhaka branch of the Ramakrishna Mission, a centre for spiritual and charitable work.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.815,
@@ -2852,7 +2852,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A famous twin temple complex in the Thanthania area, renowned for its towering shikharas (spires).",
+    "description": "A twin temple complex in the Thanthania area, known for its tall shikharas (spires).",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.777,
@@ -2905,7 +2905,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "The headquarters of the Capital Development Authority (RAJUK), instrumental in the modern planning history of Dhaka.",
+    "description": "The headquarters of the Capital Development Authority (RAJUK), which has had a central part in the modern planning of Dhaka.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.756,
@@ -2958,7 +2958,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A historically significant mosque associated with the Dilkusha gardens of the Dhaka Nawabs.",
+    "description": "A historic mosque associated with the Dilkusha gardens of the Dhaka Nawabs.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.753,
@@ -3011,7 +3011,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "A brilliant hybrid of British European arches and traditional Indo-Islamic domes, currently housing the Faculty of Science at Dhaka University.",
+    "description": "Combines European arches with Indo-Islamic domes. It now houses the Faculty of Science of Dhaka University.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.65,
@@ -3117,7 +3117,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "Originally built for bachelor British officials, this elegant building now houses the CIRDAP headquarters.",
+    "description": "Built for bachelor British officials, it is now the CIRDAP headquarters.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.625,
@@ -3222,7 +3222,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "A classic three-domed mosque and adjacent tomb built by Haji Khwaja Shahbaz, a prominent merchant during the Mughal era.",
+    "description": "A three-domed mosque and adjacent tomb built by Haji Khwaja Shahbaz, a merchant of the Mughal era.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.566,
@@ -3275,7 +3275,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "Originally constructed as the residence for the Governor of East Bengal and Assam, featuring an iconic front pediment and dome.",
+    "description": "Built as the residence of the Governor of East Bengal and Assam, with a front pediment and a dome.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.582,
@@ -3381,7 +3381,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A prominent Kali temple serving the local Hindu community.",
+    "description": "A Kali temple serving the local Hindu community.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.898,
@@ -3434,7 +3434,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A prominent Mughal-era mosque situated in the Karwan Bazar area, named after Khwaja Ambar.",
+    "description": "A Mughal-era mosque in the Karwan Bazar area, named after Khwaja Ambar.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.872,
@@ -3539,7 +3539,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "An older, regionally significant mosque structure located in the Badda area.",
+    "description": "An older mosque in the Badda area.",
     "setting": {
       "coverage_class": "partial",
       "coverage": 0.216,
@@ -3590,7 +3590,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A historic mosque with ornate details, patronized during the late Mughal/early Colonial transition.",
+    "description": "A mosque with ornate details, patronised in the late Mughal and early colonial period.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.85,
@@ -3643,7 +3643,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "Built by Murshid Quli Khan (Kartalab Khan). It features a unique design with an attached step-well (Baoli).",
+    "description": "Built by Murshid Quli Khan (Kartalab Khan). It has an attached step-well (Baoli).",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.885,
@@ -3696,7 +3696,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "The main prayer hall of the Brahmo Samaj in Dhaka, reflecting the 19th-century Bengal Renaissance movement.",
+    "description": "The main prayer hall of the Brahmo Samaj in Dhaka, from the period of the 19th-century Bengal Renaissance.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.831,
@@ -3748,7 +3748,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A traditional Shiva temple situated within the Dhaka University campus grounds.",
+    "description": "A Shiva temple on the Dhaka University campus.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.562,
@@ -3801,7 +3801,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "Designed by Hamidur Rahman to commemorate the martyrs of the historic Language Movement, symbolizing the cultural foundation of the nation.",
+    "description": "Designed by Hamidur Rahman to commemorate the martyrs of the Language Movement.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.613,
@@ -3904,7 +3904,7 @@ const HERITAGE_SITES = [
     "status": "Protected by the Department of Archaeology",
     "status_key": "DoA protected",
     "images": [],
-    "description": "Attributed to Musa Khan, son of the legendary Baro-Bhuiyan leader Isa Khan. Built on a raised platform near Curzon Hall.",
+    "description": "Attributed to Musa Khan, son of the Baro-Bhuiyan leader Isa Khan. Built on a raised platform near Curzon Hall.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.635,
@@ -3957,7 +3957,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A small surviving historic Math located within the Teacher-Student Centre (TSC) compound of Dhaka University.",
+    "description": "A small historic Math inside the Teacher-Student Centre (TSC) compound of Dhaka University.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.535,
@@ -4116,7 +4116,7 @@ const HERITAGE_SITES = [
     "status": "RAJUK listed heritage",
     "status_key": "RAJUK listed",
     "images": [],
-    "description": "A culturally significant historic street in Old Dhaka, reflecting dense, organic urban growth.",
+    "description": "A historic street in Old Dhaka, in a dense and unplanned part of the city.",
     "setting": {
       "coverage_class": "full",
       "coverage": 0.826,
