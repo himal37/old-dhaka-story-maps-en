@@ -269,8 +269,7 @@ function renderLegend() {
     html = ERA_STYLE.filter(([label]) => sites.some((s) => s.era === label))
       .map(([label, c]) => `<div class="legend-row">${dot(c)}${label}</div>`).join("");
   } else if (colorMode === "status") {
-    html = Object.values(STATUS_STYLE).map(([c, t]) => `<div class="legend-row">${dot(c)}${t}</div>`).join("") +
-      `<div class="legend-row">${dot(LOST_COLOR, " lost")}Reported demolished</div>`;
+    html = Object.values(STATUS_STYLE).map(([c, t]) => `<div class="legend-row">${dot(c)}${t}</div>`).join("");
   } else {
     const stops = RAMP.map(([v, c]) => `rgb(${c.join(",")}) ${v}%`).join(",");
     html = `<div class="legend-ramp" style="background:linear-gradient(90deg,${stops})"></div>

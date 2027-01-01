@@ -484,8 +484,8 @@ const HERITAGE_SITES = [
     "category": "Civic & institutional",
     "era": "Pakistan period (1947–1971)",
     "year": "1966",
-    "status": "RAJUK listed – reported demolished",
-    "status_key": "RAJUK listed - reported demolished",
+    "status": "RAJUK listed heritage",
+    "status_key": "RAJUK listed",
     "images": [],
     "description": "The former home of Sheikh Mujibur Rahman, the founding father of Bangladesh, now a memorial museum.",
     "setting": {
@@ -2584,8 +2584,8 @@ const HERITAGE_SITES = [
     "category": "Hindu temple / math",
     "era": "British colonial (1765–1947)",
     "year": "1921",
-    "status": "RAJUK listed – reported demolished",
-    "status_key": "RAJUK listed - reported demolished",
+    "status": "RAJUK listed heritage",
+    "status_key": "RAJUK listed",
     "images": [],
     "description": "A historic Hindu temple in Old Dhaka dedicated to Krishna and Radha.",
     "setting": {
