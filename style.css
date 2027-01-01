@@ -296,7 +296,7 @@ html, body {
 .measure-toggle { animation: fadeDown 0.5s ease 0.4s both; transition: background 0.2s, transform 0.2s; }
 .mode-box { animation: fadeDown 0.5s ease 0.55s both; }
 .measure-toggle:hover { transform: translateY(-1px); }/* (comment) */
-path.trail-dashed { animation: fadeIn 1s ease both, march 1.1s linear infinite; }
+path.trail-dashed { animation: fadeIn 1s ease both, march 1.1s linear 3; }
 
 /* panel content rises in step by step */
 .fresh > * { animation: rise 0.5s ease both; }
@@ -446,7 +446,7 @@ path.trail-dashed { animation: fadeIn 1s ease both, march 1.1s linear infinite; 
 .legend-ramp { height: 10px; border-radius: 5px; margin-top: 4px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
 .legend-ramp-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: #8a7a68; margin: 2px 0 4px; }
 .legend-note { font-size: 0.72rem; color: #8a7a68; }
-.mode-box { background: rgba(251, 246, 236, 0.95); backdrop-filter: blur(4px); border: 1px solid #e4d6bf; }
+.mode-box { background: rgba(251, 246, 236, 0.95); border: 1px solid #e4d6bf; }
 
 /* smaller controls on small screens */
 @media (max-width: 600px) {
@@ -874,7 +874,7 @@ body.reading .view3d ~ .panel { display: none; }
 .gx-views { position: absolute; top: 12px; right: 12px; z-index: 500; display: flex; gap: 4px; }
 .gx-views button { font: inherit; font-size: 0.75rem; padding: 3px 9px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 250, 240, 0.94); cursor: pointer; }
 .gx-views button:hover { border-color: var(--gilt); }
-.gx-start { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 600; font: inherit; font-size: 1.15rem; font-weight: 700; padding: 14px 26px; border-radius: 30px; border: none; background: var(--ink); color: #f4ead7; cursor: pointer; box-shadow: 0 6px 24px rgba(0,0,0,0.3); animation: gxBreathe 2.4s ease-in-out infinite; }
+.gx-start { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 600; font: inherit; font-size: 1.15rem; font-weight: 700; padding: 14px 26px; border-radius: 30px; border: none; background: var(--ink); color: #f4ead7; cursor: pointer; box-shadow: 0 6px 24px rgba(0,0,0,0.3); animation: gxBreathe 2.4s ease-in-out 3; }
 .gx-start.gone { display: none; }
 @keyframes gxBreathe { 50% { transform: translate(-50%, -50%) scale(1.05); } }
 .gx-side { display: flex; flex-direction: column; padding: 18px 20px 14px; border-left: 1px solid var(--line); max-height: min(76vh, 720px); min-height: 420px; overflow-y: auto; }
@@ -949,8 +949,8 @@ body.reading .view3d ~ .panel { display: none; }
   --text: #2b1d12;
   --madder: #8b2e1a;
   --indigo: #27384f;
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .26 0 0 0 0 .12 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
-  --paper-stain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .2 0 0 0 .22 -.06'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23s)'/%3E%3C/svg%3E");
+  --paper-grain: none;
+  --paper-stain: none;
   --jali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23d2aa5c' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M22 5l5 12 12 5-12 5-5 12-5-12-12-5 12-5z'/%3E%3Ccircle cx='22' cy='22' r='3.5'/%3E%3Cpath d='M0 0l7 7M44 0l-7 7M0 44l7-7M44 44l-7-7'/%3E%3C/g%3E%3C/svg%3E");
 }
 
@@ -1033,11 +1033,6 @@ body { background: var(--paper-grain), var(--paper-stain), var(--ivory); font-fa
 
 /* (comment) */
 #map, .gx-map { background: #d9c49a; }
-#map::after, .gx-map::after {
-  content: ""; position: absolute; inset: 0; z-index: 420; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(95, 58, 22, 0.35) 100%), var(--paper-grain), var(--paper-stain);
-  mix-blend-mode: multiply;
-}
 
 /* (comment) */
 .gx-side { background: var(--paper-grain), var(--paper); border-left: 4px double var(--gilt); }
