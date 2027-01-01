@@ -80,10 +80,7 @@ function growthAfterRender() {
   gxToken++;
   gxPlaying = false;
   gxMap = L.map("gx-map", { zoomControl: true, scrollWheelZoom: false, fadeAnimation: false });
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 18, className: "gx-tiles",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  }).addTo(gxMap);
+  addHeritageBasemap(gxMap, { maxZoom: 18, className: "gx-tiles" });
   gxMap.createPane("gx-names").style.zIndex = 610;   // street and river names, above the building markers
   gxMap.on("zoomend", () => {
     const z = gxMap.getZoom(), el = gxMap.getContainer();

@@ -174,7 +174,7 @@
     if (!loading) {
       section.querySelector(".v3-panel").innerHTML = `<h2>Loading the 3D view…</h2>`;
       loadCss("https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css");
-      loading = Promise.all([loadScript("https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"), loadScript("grid3d.js")])
+      loading = Promise.all([(window.maplibregl ? Promise.resolve() : loadScript("https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js")), loadScript("grid3d.js")])
         .then(build)
         .catch(() => { section.querySelector(".v3-panel").innerHTML = `<h2>The 3D view could not load</h2><p>Check your internet connection and open the page again.</p>`; loading = null; });
     }

@@ -85,11 +85,8 @@ function drawLine(line, duration = 3500) {
   anim.onfinish = () => { path.style.strokeDasharray = ""; };
 }
 
-// basemap: OpenStreetMap (free, no key needed), warmed with CSS to look like old paper
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-}).addTo(map);
+// basemap: see basemap.js (vector map in an old-paper palette)
+addHeritageBasemap(map, { maxZoom: 19 });
 
 // ---- Trail path: draw a straight line immediately, then upgrade to a real
 // walking route (with leg distances) once OSRM responds ----
